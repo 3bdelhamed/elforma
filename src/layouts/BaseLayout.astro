@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { t } from '../lib/i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'الفورمة | منصة إدارة التدريب والجيم للمدربين العرب',
+  description = 'اجمع مشتركيك، خطط التمرين والتغذية، صور التطور وتحصيل الاشتراكات في منصة واحدة متكاملة باسمك وهويتك.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Elforma',
+  alternateName: 'الفورمة',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Web, iOS, Android',
+  description:
+    'All-in-one fitness coaching and gym management platform for Arab coaches, nutritionists and gym teams.',
+  offers: {
+    '@type': 'Offer',
+    price: '850',
+    priceCurrency: 'EGP',
+  },
+  areaServed: ['EG', 'SA', 'AE'],
+};
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141210" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={`${basePath}favicon.svg`} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="index,follow" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var lang = localStorage.getItem('elforma-lang');
+          if (lang === 'ar' || lang === 'en') {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.dataset.lang = lang;
+          }
+        } catch (error) {}
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-dvh bg-canvas text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+      data-i18n="common.skip"
+    >
+      {t('common.skip')}
+    </a>
+    <slot />
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+---
+import Logo from './Logo.astro';
+import { t } from '../lib/i18n';
+import { content } from '../data/content';
+
+const columns = [
+  { title: 'footer.platformTitle', items: content.footer.platform, hrefs: ['#features', '#how', '#pricing', '#faq'] },
+  { title: 'footer.companyTitle', items: content.footer.company, hrefs: ['#', '#', '#', '#'] },
+  { title: 'footer.legalTitle', items: content.footer.legal, hrefs: ['#', '#', '#', '#'] },
+];
+
+const socials = [
+  { label: 'Instagram', short: 'IG' },
+  { label: 'Facebook', short: 'FB' },
+  { label: 'LinkedIn', short: 'LI' },
+  { label: 'YouTube', short: 'YT' },
+];
+---
+
+<footer class="border-t border-stone-200/90 bg-surface">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:gap-8">
+      <div>
+        <Logo />
+        <p class="mt-4 max-w-xs text-sm leading-6 text-muted">
+          <span data-i18n="footer.summary">{t('footer.summary')}</span>
+        </p>
+
+        <div class="mt-5 flex items-center gap-2">
+          {socials.map((social) => (
+            <a
+              href="#top"
+              aria-label={social.label}
+              class="grid size-9 place-items-center rounded-full border border-stone-200/90 bg-white text-[10px] font-bold text-muted transition hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-orange-500 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+            >
+              {social.short}
+            </a>
+          ))}
+        </div>
+
+        <p class="nums mt-5 text-xs font-medium text-muted" dir="ltr">hello@elforma.io</p>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h4 class="text-sm font-bold text-ink">
+            <span data-i18n={column.title}>{t(column.title)}</span>
+          </h4>
+          <ul class="mt-4 space-y-2.5">
+            {column.items.map((_, index) => (
+              <li>
+                <a href={column.hrefs[index]} class="text-sm text-muted transition hover:text-orange-700">
+                  <span data-i18n={`${column.title.replace('Title', '')}.${index}`}>{t(`${column.title.replace('Title', '')}.${index}`)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-stone-200/90 pt-6 sm:flex-row">
+      <p class="text-xs text-muted" data-i18n="footer.copyright">{t('footer.copyright')}</p>
+      <p class="flex items-center gap-2 text-xs text-muted">
+        <span class="size-1.5 rounded-full bg-orange-500"></span>
+        <span data-i18n="footer.made">{t('footer.made')}</span>
+      </p>
+    </div>
+  </div>
+</footer>

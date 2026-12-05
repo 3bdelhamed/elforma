@@ -1,0 +1,31 @@
+---
+import { t } from '../lib/i18n';
+
+interface Props {
+  class?: string;
+  compact?: boolean;
+}
+
+const { class: className = '', compact = false } = Astro.props;
+---
+
+<a href="#top" class:list={['group inline-flex items-center gap-2.5', className]} aria-label="Elforma">
+  <svg
+    viewBox="0 0 40 40"
+    class="size-10 shrink-0 transition-transform duration-300 group-hover:-rotate-3"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect width="40" height="40" rx="12" fill="#141210"></rect>
+    <path d="M11 9.5h17.5v5.6H16.8v3.8h9.6v5.5h-9.6v6.1H11V9.5Z" fill="#FFFFFF"></path>
+    <rect x="24.5" y="23" width="5.5" height="7.5" rx="1.6" fill="#F97316"></rect>
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span class="font-heading text-lg font-bold tracking-tight text-ink">الفورمة</span>
+    {!compact && (
+      <span class="mt-1 text-[9px] font-semibold tracking-[0.3em] text-muted" data-i18n="common.brandLatin">
+        {t('common.brandLatin')}
+      </span>
+    )}
+  </span>
+</a>
